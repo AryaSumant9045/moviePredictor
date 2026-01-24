@@ -6,6 +6,8 @@ def train_model(df):
     X_scaled, y, scaler, label_enc = preprocess(df)
     model = RandomForestClassifier(n_estimators=100, random_state=42)
     model.fit(X_scaled, y)
+    model.score(X_scaled, y)
+    print(f"Model score: {model.score(X_scaled, y)}")
     joblib.dump(model, 'src/model.pkl')
     joblib.dump(scaler, 'src/scaler.pkl')
     joblib.dump(label_enc, 'src/label_enc.pkl')
